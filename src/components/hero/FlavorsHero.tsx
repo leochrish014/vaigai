@@ -15,6 +15,9 @@
  */
 
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { SplashBurst } from './SplashBurst';
 import { AmbientAudioToggle } from '@/components/landing/AmbientAudioToggle';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
@@ -34,6 +37,8 @@ import type { FrameSequence } from '@/hooks/useFrameSequence';
 import { AUTOPLAY_MS, SWEEP_MS, clamp, prefersReducedMotion, sweepEase } from '@/lib/motion';
 import { counterLabel, hitTest, layoutArc } from '@/lib/heroArc';
 import { writeStage } from '@/lib/stageBus';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const TOTAL = VAIGAI_VARIANTS.length;
 
@@ -140,6 +145,66 @@ export function FlavorsHero({
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
   }, [started]);
+
+  /* ---------------------------------------- organic masked reveal & depth */
+
+  useGSAP(
+    () => {
+      if (!started) return;
+      const section = sectionRef.current;
+      const shell = document.querySelector<HTMLElement>('.hero-stage-shell');
+      const stage = document.getElementById('stage');
+      if (!section || !shell || !stage) return;
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // 1. Clean Apple-minimal GPU-only depth settle (transform/opacity only —
+        // zero clipPath flash or white-wash blanking on first paint).
+        if (window.scrollY < window.innerHeight * 0.6) {
+          gsap.fromTo(
+            shell,
+            {
+              y: 22,
+              scale: 0.96,
+              opacity: 0.9,
+              force3D: true,
+            },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+          );
+        }
+
+        // 2. Scroll-linked GPU depth settle strictly within `#flavors`; resets cleanly on leave
+        // so `#inside` inherits an unobstructed canvas.
+        gsap.fromTo(
+          stage,
+          { y: 0, scale: 1, force3D: true },
+          {
+            y: -14,
+            scale: 0.97,
+            ease: 'none',
+            force3D: true,
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.45,
+              onLeave: () => gsap.set(stage, { clearProps: 'transform' }),
+              onLeaveBack: () => gsap.set(stage, { clearProps: 'transform' }),
+            },
+          },
+        );
+      });
+    },
+    { dependencies: [started], revertOnUpdate: true },
+  );
 
   /* ------------------------------------------------------------- autoplay */
 
@@ -330,7 +395,12 @@ export function FlavorsHero({
         </span>
       </div>
 
-      {/* Above the canvas (z-index 60). */}
+      {/* Subtle Bright/Dark feathered top & bottom scrim above canvas (z 20),
+          strictly below `.hero-ui` (z 40), so typography never masks out while
+          keeping the centre bottle crystal clear. */}
+      <span className="hero-copy-scrim" aria-hidden="true" />
+
+      {/* Above the canvas (z-index 40). */}
       <div className="hero-ui">
         <div className="hero-head">
           <p className="hero-eyebrow">

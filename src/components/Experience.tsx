@@ -34,7 +34,7 @@ import { ExperienceProvider, useExperience } from '@/components/ExperienceProvid
 import { FRAME_SEQUENCE, framePath } from '@/data/vaigaiVariants';
 import { useFrameSequence } from '@/hooks/useFrameSequence';
 import { clamp, prefersReducedMotion, smoothstep } from '@/lib/motion';
-import { writeStage } from '@/lib/stageBus';
+import { wakeStage, writeStage } from '@/lib/stageBus';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -49,7 +49,7 @@ export function Experience({ hasAmbientAudio = false }: { hasAmbientAudio?: bool
 }
 
 function ExperienceBody({ hasAmbientAudio }: { hasAmbientAudio: boolean }) {
-  const { active, setActive, variant } = useExperience();
+  const { active, setActive, variant, lang, theme } = useExperience();
   const mainRef = useRef<HTMLElement | null>(null);
 
   const [scrolled, setScrolled] = useState(false);
@@ -69,29 +69,13 @@ function ExperienceBody({ hasAmbientAudio }: { hasAmbientAudio: boolean }) {
   const [inside, setInsideState] = useState<InsideState>({ step: 0, on: false, storm: false });
   const [shopParked, setShopParked] = useState(false);
   const insideRef = useRef<InsideState>({ step: 0, on: false, storm: false });
-  /** Warm the priority bottle frames right after first paint. */
-  const [framesWarm, setFramesWarm] = useState(false);
+  /** Warm priority hero bottle frames immediately so the center VY milk bottle never stalls. */
+  const [framesWarm, setFramesWarm] = useState(true);
   const [compactViewport, setCompactViewport] = useState(false);
 
   useEffect(() => {
     setCompactViewport(window.innerWidth < 768);
-    // Let first paint finish cleanly, then start warming priority bottle frames
-    // immediately so the hero arc sharpens quickly without blocking initial load.
-    let cancel = () => {};
-    const arm = () => setFramesWarm(true);
-    const rafId = window.requestAnimationFrame(() => {
-      if (typeof window.requestIdleCallback === 'function') {
-        const id = window.requestIdleCallback(arm, { timeout: 240 });
-        cancel = () => window.cancelIdleCallback(id);
-      } else {
-        const id = window.setTimeout(arm, 160);
-        cancel = () => window.clearTimeout(id);
-      }
-    });
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      cancel();
-    };
+    setFramesWarm(true);
   }, []);
 
   const path = useMemo(() => (index: number) => framePath(index), []);
@@ -110,6 +94,21 @@ function ExperienceBody({ hasAmbientAudio }: { hasAmbientAudio: boolean }) {
   useEffect(() => {
     writeStage({ active });
   }, [active]);
+
+  // Wake `#stage` whenever newly decoded bottle frames arrive so the center
+  // Vaigai A2 milk bottle paints immediately even if the rAF loop had settled.
+  useEffect(() => {
+    wakeStage();
+  }, [sequence.revision]);
+
+  // Refresh ScrollTrigger measurements after EN/தமிழ் or Bright/Dark reflow so
+  // taller Tamil typography never leaves a scroll blank frame.
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [lang, theme]);
 
   // Enforce `preload="metadata"` and off-viewport pause across all storefront videos.
   useEffect(() => {
@@ -235,9 +234,9 @@ function ExperienceBody({ hasAmbientAudio }: { hasAmbientAudio: boolean }) {
         const progress = clamp(-insideRect.top / total);
         const step = Math.min(3, Math.max(0, Math.floor(progress * 4)));
         // Crisp entry & exit envelope keeps fixed Morning Harvest layers strictly inside
-        // their section bounds so no translucent wash lingers over Pour or Shop.
+        // their section bounds so no fixed layer overlaps Pour or Grab a Bottle.
         const enterVis = smoothstep(vh * 0.04, 0, insideRect.top);
-        const exitVis = smoothstep(vh * 0.96, vh, insideRect.bottom);
+        const exitVis = smoothstep(vh * 0.98, vh * 1.08, insideRect.bottom);
         const vis = clamp(enterVis * exitVis);
         const on = vis > 0.06;
         const storm = progress > 0.87;

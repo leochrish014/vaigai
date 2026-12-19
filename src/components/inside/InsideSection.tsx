@@ -83,11 +83,6 @@ export function InsideSection({ step, on, storm, variant, onJump }: InsideSectio
   const sectionRef = useRef<HTMLElement | null>(null);
   const [armed, setArmed] = useState(false);
   const [inView, setInView] = useState(false);
-  // Keep the last photographic backdrop mounted so moving into step 04 (or back
-  // to step 01) cross-fades out instead of dropping the photo with a hard cut.
-  const lastPhoto = useRef<string | null>(null);
-  if (stage.photo) lastPhoto.current = stage.photo;
-  const photo = lastPhoto.current;
 
   // Arm metadata lazily near the viewport and track live visibility so the
   // farm video pauses immediately whenever `#inside` leaves the screen.
@@ -143,8 +138,9 @@ export function InsideSection({ step, on, storm, variant, onJump }: InsideSectio
     };
 
     const sync = () => {
-      shouldPlay =
-        armed && inView && !document.hidden && on && step === 0 && !prefersReducedMotion();
+      // Keep Morning Harvest (01) farm footage steady while `#inside` is in view
+      // so step transitions never blink or hitch; still pauses off-viewport/hidden.
+      shouldPlay = armed && inView && !document.hidden && !prefersReducedMotion();
       if (shouldPlay) {
         if (!video.getAttribute('src')) return;
         video.preload = 'metadata';
@@ -180,7 +176,7 @@ export function InsideSection({ step, on, storm, variant, onJump }: InsideSectio
       video.removeEventListener('ended', onEnded);
       if (!video.paused) video.pause();
     };
-  }, [armed, inView, on, step]);
+  }, [armed, inView]);
 
   const style = {
     '--inside-accent': palette.accent,
@@ -202,38 +198,58 @@ export function InsideSection({ step, on, storm, variant, onJump }: InsideSectio
       data-storm={storm ? 'true' : undefined}
       aria-labelledby="inside-title"
     >
-      <div className="inside-media" data-on={on && step === 0 ? 'true' : undefined} aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="inside-video"
-          src={armed ? '/videos/vaigai-farm.mp4' : undefined}
-          poster="/assets/images/farm.webp"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          disablePictureInPicture
-          data-on={step === 0 ? 'true' : undefined}
-          onError={() => {}}
-        />
-        <span className="inside-scrim" />
-      </div>
+      {/* Continuous sticky viewport stage: eliminates empty `#0f2b1d` teal gaps on
+          entry (00:34), step transitions, Step 04, and exit (00:37–00:38) while
+          leaving `#stage` (z-index 2) unobstructed between backdrop (1) and UI (3). */}
+      <div className="inside-sticky-stage">
+        <div className="inside-media" data-on="true" aria-hidden="true">
+          <img
+            src="/assets/images/farm.webp"
+            alt=""
+            className="inside-poster-base"
+            decoding="async"
+          />
+          <video
+            ref={videoRef}
+            className="inside-video"
+            src={armed ? '/videos/vaigai-farm.mp4' : undefined}
+            poster="/assets/images/farm.webp"
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            disablePictureInPicture
+            data-on="true"
+            onError={() => {}}
+          />
+          <span className="inside-scrim" />
+        </div>
 
-      {photo ? (
+        {/* Dedicated eager photo layers for Step 02 (Lab) & Step 03 (Glass Bottled Daily).
+            Step 01 and Step 04 share the steady Morning Harvest (01) full-bleed farm
+            backdrop so no duplicate product jar/bottle photo sits behind `#stage`. */}
         <div
           className="inside-photo-backdrop"
-          data-on={on && stage.photo ? 'true' : undefined}
+          data-step-photo="lab"
+          data-on={step === 1 ? 'true' : undefined}
           aria-hidden="true"
         >
-          <img src={photo} alt="" loading="lazy" decoding="async" />
+          <img src="/assets/images/dairy.webp" alt="" decoding="async" />
         </div>
-      ) : null}
+        <div
+          className="inside-photo-backdrop"
+          data-step-photo="bottle"
+          data-on={step === 2 ? 'true' : undefined}
+          aria-hidden="true"
+        >
+          <img src="/assets/images/crate.webp" alt="" decoding="async" />
+        </div>
 
-      <span className="inside-ghost" data-on={on ? 'true' : undefined} aria-hidden="true">
-        {stage.mark}
-      </span>
+        <span className="inside-ghost" data-on="true" aria-hidden="true">
+          {stage.mark}
+        </span>
 
-      <div className="inside-layer" data-on={on ? 'true' : undefined} data-step={step}>
+        <div className="inside-layer" data-on="true" data-step={step}>
         {/* Sleek scroll-linked kinetic ribbon at the top edge so the sunrise video stays unobstructed */}
         <div className="inside-marquee" aria-hidden="true">
           <div className="inside-marquee__track">
@@ -313,6 +329,7 @@ export function InsideSection({ step, on, storm, variant, onJump }: InsideSectio
             <p className="label-flip__note">{ui.inside.coldNote}</p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

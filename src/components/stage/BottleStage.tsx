@@ -189,12 +189,22 @@ export function BottleStage({ getImage, totalFrames }: BottleStageProps) {
       cutoutImages.set(v.id, img);
     });
 
-    const resolveVariantImage = (variant: VaigaiVariant, frameIndex: number): HTMLImageElement | null => {
+    const resolveVariantImage = (
+      variant: VaigaiVariant,
+      frameIndex: number,
+    ): { image: HTMLImageElement; cutout: boolean } | null => {
+      const cutout = cutoutImages.get(variant.id);
+      const cutoutReady = Boolean(cutout && cutout.complete && cutout.naturalWidth > 0);
       if (!variant.usesBottleSequence) {
-        const cutout = cutoutImages.get(variant.id);
-        if (cutout && cutout.complete && cutout.naturalWidth > 0) return cutout;
+        if (cutoutReady && cutout) return { image: cutout, cutout: true };
+        const fallback = resolveImage(frameIndex);
+        return fallback ? { image: fallback, cutout: false } : null;
       }
-      return resolveImage(frameIndex);
+      const frameImage = resolveImage(frameIndex);
+      if (frameImage) return { image: frameImage, cutout: false };
+      // Immediate branded VY milk bottle fallback while the 3D frame sequence decodes.
+      if (cutoutReady && cutout) return { image: cutout, cutout: true };
+      return null;
     };
 
     const draw = () => {
@@ -231,13 +241,13 @@ export function BottleStage({ getImage, totalFrames }: BottleStageProps) {
           };
 
           paintGround(context, box, variant, alpha, slot.offset === 0);
-          const image = resolveVariantImage(variant, slot.frameIndex);
-          if (!image) continue;
+          const resolved = resolveVariantImage(variant, slot.frameIndex);
+          if (!resolved) continue;
 
-          paintBottle(context, image, box, variant, alpha, 0, {
-            seal: variant.usesBottleSequence,
-            tag: variant.usesBottleSequence && slot.offset === 0 && slot.height > 320,
-            cutout: !variant.usesBottleSequence,
+          paintBottle(context, resolved.image, box, variant, alpha, 0, {
+            seal: !resolved.cutout && variant.usesBottleSequence,
+            tag: !resolved.cutout && variant.usesBottleSequence && slot.offset === 0 && slot.height > 320,
+            cutout: resolved.cutout,
           });
         }
       }
@@ -252,42 +262,40 @@ export function BottleStage({ getImage, totalFrames }: BottleStageProps) {
             height: current.height,
           };
 
-          // The glass bottle carries every step; the flavour's own cutout
-          // cross-fades in for the final step and again on its shop card.
-          const reveal = current.cutout;
-          const cutout = reveal > 0.005 ? cutoutImages.get(variant.id) ?? null : null;
+          // Strictly ONE primary subject per active SKU on the solo stage — never
+          // cross-fade a second glass bottle underneath a Ghee jar or Curd pot.
+          const cutout = cutoutImages.get(variant.id) ?? null;
           const cutoutReady = Boolean(cutout && cutout.complete && cutout.naturalWidth > 0);
+          const useCutout = !variant.usesBottleSequence && cutoutReady && Boolean(cutout);
+          const bottleFrame = !useCutout ? resolveImage(current.frame) : null;
+          const activeImage = useCutout ? cutout : bottleFrame ?? (cutoutReady ? cutout : null);
+          const isCutoutRender = useCutout || (!bottleFrame && cutoutReady);
 
-          // The shadow follows whatever is actually standing on the ground: the
-          // glass frame's base, or the cutout's visible ink once it takes over.
           const glassFoot = box.y + box.height * 0.445;
           let foot = glassFoot;
           let shadowWidth = 0.56;
-          if (cutoutReady && cutout) {
-            const draw = measureDraw(cutout, box, true);
+          if (isCutoutRender && activeImage) {
+            const draw = measureDraw(activeImage, box, true);
             const footFrac = cutoutFeet.get(variant.id) ?? 1;
-            const cutoutFoot = box.y + draw.y + draw.height * footFrac;
-            foot = glassFoot + (cutoutFoot - glassFoot) * reveal;
-            shadowWidth = 0.56 + ((draw.width / box.width) * 0.7 - 0.56) * reveal;
+            foot = box.y + draw.y + draw.height * footFrac;
+            shadowWidth = (draw.width / box.width) * 0.7;
           }
           paintGround(context, box, variant, current.solo, true, current.tilt, foot, shadowWidth);
 
-          if (reveal < 0.995) {
-            const image = resolveImage(current.frame);
-            if (image) {
-              paintBottle(context, image, box, variant, current.solo * (1 - reveal), current.tilt, {
-                seal: true,
-                tag: box.height > 320,
-                cutout: false,
-              });
-            }
-          }
-          if (cutoutReady && cutout) {
-            paintBottle(context, cutout, box, variant, current.solo * reveal, current.tilt * 0.55, {
-              seal: false,
-              tag: false,
-              cutout: true,
-            });
+          if (activeImage) {
+            paintBottle(
+              context,
+              activeImage,
+              box,
+              variant,
+              current.solo,
+              isCutoutRender ? current.tilt * 0.55 : current.tilt,
+              {
+                seal: !isCutoutRender,
+                tag: !isCutoutRender && box.height > 320,
+                cutout: isCutoutRender,
+              },
+            );
           }
         }
       }
@@ -439,7 +447,11 @@ export function BottleStage({ getImage, totalFrames }: BottleStageProps) {
     };
   }, [totalFrames]);
 
-  return <canvas id="stage" ref={canvasRef} aria-hidden="true" data-ready="true" />;
+  return (
+    <div className="hero-stage-shell" aria-hidden="true">
+      <canvas id="stage" ref={canvasRef} aria-hidden="true" data-ready="true" />
+    </div>
+  );
 }
 
 /* --------------------------------------------------------------- painting */

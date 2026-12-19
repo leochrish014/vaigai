@@ -11861,6 +11861,98 @@ main {
   display: none !important;
 }
 
+/* Fix Glass Bottled Daily (`step === 2`, crate.webp) & Step 02 backdrop framing
+   so parallax never pulls the bottom seam into view and accent badges clear the bottle */
+.inside .inside-photo-backdrop {
+  inset: 0 !important;
+  transform: none !important;
+  background: #0f2b1d;
+}
+
+.inside .inside-photo-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+
+.inside .inside-photo-backdrop[data-step-photo='bottle'] img {
+  object-position: 56% 48%;
+}
+
+.inside .label-flip,
+.inside .inside-coldchain {
+  top: clamp(92px, 13vh, 136px);
+  right: var(--gut);
+}
+
+/* Fix Build Your [3] Pack internal slot & selector thumbnail collisions */
+.pack-slot {
+  padding: 44px 14px 48px !important;
+  overflow: hidden;
+}
+
+.pack-slot img {
+  max-height: 156px;
+  max-width: 82%;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+
+.pack-slot__seal {
+  z-index: 3;
+}
+
+.pack-slot__remove {
+  z-index: 3;
+}
+
+.pack-slot__name {
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  color: #faf9f6 !important;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.pack-slot__name em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  color: #dfc07a;
+  white-space: nowrap;
+}
+
+.pack-thumb {
+  padding: 10px 34px 10px 10px !important;
+  min-height: 68px;
+}
+
+.pack-thumb img {
+  width: 42px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+}
+
+.pack-thumb__name {
+  min-width: 0;
+  color: #faf9f6;
+}
+
+.pack-thumb__name em {
+  color: #d6e1d9 !important;
+}
+
 /* 2. Traditional Badam Milk & Hero: remove milky cream/gray aura & ring fog */
 .flavors .rings {
   display: none !important;
@@ -12108,7 +12200,270 @@ main {
   }
 }
 
+/* ==========================================================================
+   Locked Hero Effect: GPU-Only Organic Masked Scroll-Reveal & Depth Settle
+   + Subtle Bright/Dark Hero Typography Contrast Scrim
+   ========================================================================== */
+
+.hero-stage-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: clip;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.hero-stage-shell > #stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+html[data-intro='active'] .hero-stage-shell {
+  visibility: hidden;
+}
+
+/* Zero white wash flash on Hero scrim/mask (`.hero-stage-shell` / `.cine-reveal-mask`):
+   Bright mode already has crisp Warm Ivory ground & Deep Emerald ink; Dark mode uses
+   only a restrained top/bottom edge anchor while leaving the bottle band 100% clear. */
+.cine-reveal-mask {
+  background: transparent !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.flavors .hero-copy-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: none;
+}
+
+[data-theme='dark'] .flavors .hero-copy-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 43, 29, 0.36) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(15, 43, 29, 0.42) 100%
+    );
+}
+
+/* Continuous sticky viewport stage for Morning Harvest (`#inside`) + persistent
+   poster fallbacks behind every `<video>` — eliminates 00:34 & 00:37–00:38 empty
+   teal scroll gaps with zero stacking-context trap on `#stage` (z-index 2). */
+.inside-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: clip;
+}
+
+.inside .inside-media,
+.inside .inside-photo-backdrop,
+.inside .inside-layer,
+.inside .inside-ghost {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+.inside .inside-media,
+.inside:not([data-on]) .inside-media,
+.inside .inside-layer,
+.inside:not([data-on]) .inside-layer {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.inside .inside-photo-backdrop,
+.inside:not([data-on]) .inside-photo-backdrop {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.4s ease, visibility 0.4s ease !important;
+}
+
+.inside .inside-photo-backdrop[data-on='true'],
+.inside:not([data-on]) .inside-photo-backdrop[data-on='true'] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.inside-poster-base,
+.cine-poster-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.inside .inside-video {
+  z-index: 1;
+  opacity: 1 !important;
+  background-color: transparent !important;
+  transition: none !important;
+}
+
+.inside .inside-scrim {
+  z-index: 2;
+}
+
+.lineup-frame .lineup-video,
+.ugc-frame .ugc-video {
+  z-index: 1;
+  background-color: transparent !important;
+}
+
+/* Real SKU bottle/pot visual in Bottle-to-Glass pour stage (GPU-only tilt) */
+.milk-pour__stage {
+  width: clamp(280px, 30vw, 370px);
+  overflow: visible;
+}
+
+.milk-pour__product {
+  position: absolute;
+  left: 2%;
+  top: 0%;
+  z-index: 3;
+  width: 54%;
+  height: 62%;
+  display: grid;
+  place-items: center;
+  transform-origin: 72% 46%;
+  backface-visibility: hidden;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.milk-pour__product img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: drop-shadow(0 18px 24px rgba(2, 10, 6, 0.56));
+}
+
+.milk-pour__product[data-motif='curd'] {
+  left: 4%;
+  top: 6%;
+  width: 48%;
+  height: 50%;
+}
+
+/* Smooth Step 02 (`100% Pure A2 & Lab Tested`) copy & badge crossfade:
+   stable height prevents vertical jump, pure opacity crossfade prevents visibility blink,
+   and flattened label-flip prevents 3D backface flicker. */
+.inside .inside-copy {
+  min-height: 212px;
+  contain: layout style;
+}
+
+.inside .inside-photo-backdrop,
+.inside:not([data-on]) .inside-photo-backdrop {
+  visibility: visible !important;
+  opacity: 0 !important;
+  will-change: opacity;
+  transition: opacity 0.45s var(--ease) !important;
+}
+
+.inside .inside-photo-backdrop[data-on='true'],
+.inside:not([data-on]) .inside-photo-backdrop[data-on='true'] {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.inside .inside-accents > * {
+  visibility: visible !important;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease) !important;
+}
+
+.inside .inside-accents > [data-on] {
+  opacity: 1;
+}
+
+.inside .label-flip,
+.inside .label-flip__inner {
+  animation: none !important;
+  transform: none !important;
+  transform-style: flat !important;
+}
+
+.inside .label-flip__back {
+  display: none !important;
+}
+
+/* Trim Farm Story (01–04) floating overlays so grazing-cows & glass-bottle
+   scenes stay clean editorial photography without pasted clutter, and guarantee
+   continuous backdrop fallbacks across EN & Tamil (`[data-lang='ta']`) scroll. */
+.inside .inside-accents,
+.inside .inside-storm {
+  display: none !important;
+}
+
+.inside,
+[data-theme='dark'] .inside {
+  background:
+    linear-gradient(
+      100deg,
+      rgba(9, 27, 18, 0.72) 0%,
+      rgba(9, 27, 18, 0.34) 55%,
+      rgba(9, 27, 18, 0.44) 100%
+    ),
+    url('/assets/images/farm.webp') 50% 42% / cover no-repeat,
+    #0f2b1d !important;
+}
+
+.lineup-frame--full {
+  background: url('/assets/images/lineup-poster.webp') 50% 50% / cover no-repeat, #0f2b1d !important;
+}
+
+.ugc--editorial .ugc-frame {
+  background: url('/assets/images/ugc-poster.webp') 50% 50% / cover no-repeat, #08120d !important;
+}
+
+[data-lang='ta'] .inside .inside-copy {
+  min-height: 232px;
+}
+
+[data-lang='ta'] .inside .inside-layer {
+  padding-top: clamp(88px, 12vh, 140px);
+  padding-bottom: clamp(104px, 14vh, 152px);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-stage-shell,
+  .hero-stage-shell > #stage,
+  .milk-pour__product {
+    clip-path: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .inside .inside-photo-backdrop,
+  .inside .inside-accents > * {
+    transition: none !important;
+  }
+
   .nav-audio-toggle[data-playing='true'] .nav-audio-toggle__bars i {
     animation: none;
     height: 8px;

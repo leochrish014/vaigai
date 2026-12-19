@@ -231,18 +231,29 @@ export function CineFilm({
   }, [src, rate, maxLoops]);
 
   return (
-    <video
-      ref={videoRef}
-      className={className}
-      poster={poster}
-      autoPlay
-      muted
-      playsInline
-      preload="metadata"
-      disablePictureInPicture
-      aria-hidden="true"
-      tabIndex={-1}
-    />
+    <>
+      {poster ? (
+        <img
+          src={poster}
+          alt=""
+          className="cine-poster-fallback"
+          aria-hidden="true"
+          decoding="async"
+        />
+      ) : null}
+      <video
+        ref={videoRef}
+        className={className}
+        poster={poster}
+        autoPlay
+        muted
+        playsInline
+        preload="metadata"
+        disablePictureInPicture
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+    </>
   );
 }
 
