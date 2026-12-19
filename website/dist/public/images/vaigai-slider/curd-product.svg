@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="ttl">
+  <title id="ttl">Village set curd in a clay pot with a small brass ghee jar</title>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#f8e2bb" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#edca93" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#edca93" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#86461f"/>
+      <stop offset=".2" stop-color="#b96f3d"/>
+      <stop offset=".45" stop-color="#d0925c"/>
+      <stop offset=".72" stop-color="#a95f31"/>
+      <stop offset="1" stop-color="#743a1a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5a14"/>
+      <stop offset=".24" stop-color="#d9a63c"/>
+      <stop offset=".5" stop-color="#f4cf79"/>
+      <stop offset=".78" stop-color="#c8932d"/>
+      <stop offset="1" stop-color="#7d5010"/>
+    </linearGradient>
+    <radialGradient id="curd" cx="42%" cy="34%" r="64%">
+      <stop offset="0" stop-color="#fffef7"/>
+      <stop offset=".58" stop-color="#f8f2df"/>
+      <stop offset="1" stop-color="#e2d3b0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="23"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <circle cx="400" cy="480" r="322" fill="url(#halo)"/>
+  <ellipse cx="400" cy="892" rx="238" ry="30" fill="#5b3417" opacity=".18" filter="url(#soft)"/>
+
+  <g transform="translate(400 650) scale(1.18) translate(-400 -650)">
+    <g>
+      <rect x="580" y="634" width="108" height="142" rx="26" fill="url(#brass)"/>
+      <rect x="610" y="606" width="48" height="32" rx="10" fill="url(#brass)"/>
+      <ellipse cx="634" cy="606" rx="39" ry="12" fill="#e7bd60"/>
+      <ellipse cx="634" cy="604" rx="31" ry="8" fill="#a8771f"/>
+      <circle cx="634" cy="596" r="7" fill="#f0cd7e"/>
+      <path d="M596 656v98" stroke="#ffe4a3" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+      <path d="M580 720c24 9 72 9 108 0" fill="none" stroke="#7d5010" stroke-width="3" opacity=".32"/>
+      <path d="M580 650c24-7 72-7 108 0" fill="none" stroke="#7d5010" stroke-width="2.4" opacity=".25"/>
+    </g>
+
+    <g>
+      <path d="M306 446H494C512 446 522 462 518 478L500 536C498 546 504 554 512 562C548 594 572 636 572 686C572 776 496 842 400 842C304 842 228 776 228 686C228 636 252 594 288 562C296 554 302 546 300 536L282 478C278 462 288 446 306 446Z" fill="url(#clay)"/>
+      <g fill="none" stroke="#743a1a" stroke-width="2" opacity=".26">
+        <path d="M236 700c42 20 100 28 164 28s122-8 164-28"/>
+        <path d="M240 744c42 20 98 28 160 28s118-8 160-28"/>
+        <path d="M258 786c38 18 88 26 142 26s104-8 142-26"/>
+        <path d="M292 610c30 13 68 19 108 19s78-6 108-19"/>
+      </g>
+      <path d="M306 488c-7 24-11 50-13 76-4 48 0 92 11 128" fill="none" stroke="#e8a872" stroke-width="15" stroke-linecap="round" opacity=".38"/>
+      <path d="M498 496c9 26 13 54 13 80 0 46-7 86-19 118" fill="none" stroke="#5f2f16" stroke-width="17" stroke-linecap="round" opacity=".24"/>
+
+      <ellipse cx="400" cy="446" rx="100" ry="23" fill="#743a1a"/>
+      <ellipse cx="400" cy="443" rx="88" ry="17" fill="#54270f"/>
+      <ellipse cx="400" cy="444" rx="81" ry="15" fill="url(#curd)"/>
+
+      <path d="M336 443c22-9 42 7 64 1 22-6 42 9 64 0" fill="none" stroke="#e3d6b8" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M350 438c20-7 38 5 58 0 18-4 34 6 50 1" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".95"/>
+      <ellipse cx="372" cy="436" rx="15" ry="4.4" fill="#ffffff" opacity=".85"/>
+      <ellipse cx="438" cy="440" rx="9" ry="3" fill="#ffffff" opacity=".7"/>
+
+      <path d="M328 452c-4 16-2 30 4 40 4 7 12 7 14-1 3-11-4-24-5-33" fill="#f8f2df"/>
+      <path d="M328 452c-4 16-2 30 4 40" fill="none" stroke="#e2d3b0" stroke-width="1.6" opacity=".8"/>
+      <ellipse cx="334" cy="494" rx="5" ry="3" fill="#f8f2df"/>
+    </g>
+  </g>
+
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>

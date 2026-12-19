@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" role="img" aria-labelledby="ttl">
+  <title id="ttl">A drop of fresh milk</title>
+  <defs>
+    <linearGradient id="d" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#fdf7e9"/>
+      <stop offset="1" stop-color="#e6d3b0"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 10c19 35 35 54 35 84 0 23-16 40-35 40s-35-17-35-40c0-30 16-49 35-84Z" fill="url(#d)"/>
+  <path d="M60 10c19 35 35 54 35 84 0 23-16 40-35 40" fill="none" stroke="#cbb48d" stroke-width="1.5" opacity=".5"/>
+  <ellipse cx="46" cy="76" rx="7" ry="14" fill="#ffffff" opacity=".9" transform="rotate(-18 46 76)"/>
+  <circle cx="74" cy="104" r="3" fill="#ffffff" opacity=".6"/>
+</svg>

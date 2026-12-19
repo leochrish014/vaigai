@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="ttl">
+  <title id="ttl">A single rose petal</title>
+  <defs>
+    <linearGradient id="pt" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#f3b7ad"/>
+      <stop offset=".5" stop-color="#dd8d80"/>
+      <stop offset="1" stop-color="#b25f52"/>
+    </linearGradient>
+    <linearGradient id="ptFold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b85f51" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#e9a99d" stop-opacity=".1"/>
+    </linearGradient>
+  </defs>
+  <path d="M120 42c36-10 74 12 82 50 8 40-20 82-64 104-4 2-12 2-16 0-44-22-72-64-64-104 8-38 46-60 82-50Z" fill="url(#pt)"/>
+  <path d="M120 42c-20 22-32 54-30 90 2 30 12 54 26 66-30-16-48-46-48-80 0-38 22-66 52-76Z" fill="url(#ptFold)"/>
+  <path d="M120 42c8 32 6 70-6 104-8 24-14 38-18 50" fill="none" stroke="#8f4438" stroke-width="2" opacity=".35"/>
+  <path d="M78 96c14-16 32-24 50-26M70 124c14 4 30 2 44-6M84 160c12 0 26-6 36-16" fill="none" stroke="#f7c9bf" stroke-width="2" opacity=".4"/>
+  <path d="M120 42c36-10 74 12 82 50" fill="none" stroke="#f9d6ce" stroke-width="2" opacity=".55"/>
+</svg>

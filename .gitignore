@@ -1,0 +1,21 @@
+# Next.js build output and caches
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Local environment files (never commit real keys or connection strings)
+.env
+.env.*
+!.env.example
+
+# Local debug / temporary scripts
+debug.log
+.tmp-*
+
+# OS files
+.DS_Store
+Thumbs.db

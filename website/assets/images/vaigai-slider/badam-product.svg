@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="ttl">
+  <title id="ttl">Vaigai Traditional Badam Milk in an amber glass bottle</title>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#fbe3b4" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#f0cf92" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f0cf92" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a9701f"/>
+      <stop offset=".16" stop-color="#e0a844"/>
+      <stop offset=".4" stop-color="#f8d491"/>
+      <stop offset=".68" stop-color="#dda03a"/>
+      <stop offset="1" stop-color="#8c5a17"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c072"/>
+      <stop offset=".5" stop-color="#e3a743"/>
+      <stop offset="1" stop-color="#b97722"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4a17"/>
+      <stop offset="1" stop-color="#5f2f0c"/>
+    </linearGradient>
+    <clipPath id="bottleClip">
+      <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z"/>
+    </clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <circle cx="400" cy="466" r="318" fill="url(#halo)"/>
+  <ellipse cx="400" cy="906" rx="198" ry="30" fill="#5b360f" opacity=".18" filter="url(#soft)"/>
+
+  <g>
+    <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z" fill="url(#glass)"/>
+    <g clip-path="url(#bottleClip)">
+      <path d="M296 528c30-14 52 10 78-2 24-12 44 10 66-2 22-12 40 10 64-2v392H296Z" fill="url(#drink)"/>
+      <path d="M296 528c30-14 52 10 78-2 24-12 44 10 66-2 22-12 40 10 64-2" fill="none" stroke="#f9dca2" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+      <path d="M332 520c26 22 20 46 4 66-18 22-20 46 6 66" fill="none" stroke="#f7d493" stroke-width="7" opacity=".5"/>
+      <path d="M342 500v380" stroke="#ffe6b8" stroke-width="14" stroke-linecap="round" opacity=".38"/>
+      <path d="M470 492v380" stroke="#6d3f0f" stroke-width="12" stroke-linecap="round" opacity=".22"/>
+      <path d="M300 800c64 16 136 16 200 0v68H300Z" fill="#7c4a13" opacity=".4"/>
+    </g>
+    <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z" fill="none" stroke="#7c5220" stroke-width="3"/>
+    <path d="M374 272h52" stroke="#ffe9c0" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+    <rect x="358" y="196" width="84" height="70" rx="16" fill="url(#cap)"/>
+    <path d="M358 236h84" stroke="#3f1d05" stroke-width="6" opacity=".55"/>
+    <g fill="#3f1d05" opacity=".25">
+      <rect x="372" y="204" width="4" height="56" rx="2"/>
+      <rect x="384" y="204" width="4" height="56" rx="2"/>
+      <rect x="396" y="204" width="4" height="56" rx="2"/>
+      <rect x="408" y="204" width="4" height="56" rx="2"/>
+      <rect x="420" y="204" width="4" height="56" rx="2"/>
+    </g>
+
+    <g>
+      <rect x="322" y="584" width="156" height="160" rx="6" fill="#fbf0d8" stroke="#c69a52" stroke-width="2"/>
+      <path d="M348 608h104" stroke="#c69a52" stroke-width="1.5"/>
+      <text x="400" y="650" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="28" letter-spacing="5" fill="#5b3208">VAIGAI</text>
+      <text x="400" y="680" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="14" letter-spacing="4" fill="#8a5a1c">BADAM</text>
+      <g transform="translate(400 706)">
+        <path d="M0-13c10 6 16 14 16 23 0 9-7 16-16 16s-16-7-16-16c0-9 6-17 16-23Z" fill="#a4551d" opacity=".85"/>
+        <path d="M0-7c5 4 8 8 8 13" fill="none" stroke="#f6dca8" stroke-width="1.6"/>
+      </g>
+      <text x="400" y="740" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2" fill="#8a5a1c">SAFFRON · ALMOND</text>
+    </g>
+    <path d="M430 300c18 26 44 40 44 78" fill="none" stroke="#ffe9c0" stroke-width="5" opacity=".45"/>
+  </g>
+
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>

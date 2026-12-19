@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaigai Milk slider preview</title>
+<style>
+  :root{
+    --bg:#F6EDD8; --surface:#FFFBF0; --ink:#14352A; --muted:#4A5A4E;
+    --accent:#C9743F; --line:rgba(20,53,42,.16);
+    --mx:0; --my:0;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    transition:background-color .55s ease,color .55s ease;
+    -webkit-font-smoothing:antialiased;
+  }
+  .slider{
+    min-height:100svh;display:grid;align-items:center;
+    padding:clamp(20px,3vw,48px);
+    overflow:hidden;
+  }
+  .grid{
+    display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    gap:clamp(20px,4vw,64px);align-items:center;
+    width:min(1280px,100%);margin:0 auto;
+  }
+  .copy{display:flex;flex-direction:column;gap:clamp(14px,2vw,24px);max-width:46ch;min-width:0}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;margin:0;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);flex:none}
+  .count{margin-left:auto;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+  .block{display:flex;flex-direction:column;gap:clamp(10px,1.4vw,16px)}
+  h1{
+    margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-.025em;
+    text-wrap:balance;
+  }
+  .lead{margin:0;font-size:clamp(15px,1.3vw,19px);line-height:1.55;color:var(--muted);max-width:42ch}
+  .note{margin:0;font-size:14px;line-height:1.6;color:var(--muted);opacity:.92;max-width:40ch}
+  .meta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0}
+  .price{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.01em}
+  .unit{font-size:13px;color:var(--muted);letter-spacing:.03em}
+  .pricenote{font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+  .temp{margin:0;font-size:12px;line-height:1.5;color:var(--muted);opacity:.8}
+  .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{
+    min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font:500 12px/1 inherit;
+    letter-spacing:.05em;cursor:pointer;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .tab:hover{color:var(--ink);border-color:var(--ink)}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .arrows{display:flex;gap:6px;margin-left:auto}
+  .arrow{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font:15px/1 inherit;cursor:pointer;
+    transition:border-color .2s,transform .2s;
+  }
+  .arrow:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .stage{position:relative;width:100%;height:clamp(340px,58vh,620px);min-width:0;touch-action:pan-y}
+  .halo{
+    position:absolute;inset:3%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,var(--surface) 0%,transparent 72%);
+    transition:background .55s ease;
+  }
+  .scene{position:absolute;inset:0}
+  .product{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 48%;
+    filter:drop-shadow(0 24px 28px rgba(40,24,10,.18));will-change:transform;
+  }
+  .ing{
+    position:absolute;translate:-50% -50%;rotate:var(--rot,0deg);
+    filter:drop-shadow(0 8px 10px rgba(40,24,10,.14));
+  }
+  .ing-p{
+    transform:translate(calc(var(--mx) * var(--depth,10) * 2px),calc(var(--my) * var(--depth,10) * 2px));
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .ing img{display:block;width:100%;height:auto;user-select:none}
+  .float{animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(2deg)}}
+
+  .live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr;gap:18px}
+    .stage{order:-1;height:clamp(300px,44vh,440px);max-width:520px;justify-self:center}
+    h1{font-size:clamp(30px,7vw,44px)}
+    .arrows{margin-left:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .float{animation:none!important}
+    .ing-p{transition:none}
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<main class="slider" id="slider" aria-roledescription="carousel" aria-label="Vaigai Milk product range">
+  <div class="grid">
+    <div class="copy">
+      <p class="eyebrow"><span id="kicker">Farm fresh</span><span class="count" id="count">01 / 04</span></p>
+      <div class="block" id="block">
+        <h1 id="title">Farm Fresh Cow Milk</h1>
+        <p class="lead" id="lead"></p>
+        <p class="note" id="note"></p>
+        <p class="meta"><span class="price" id="price"></span><span class="unit" id="unit"></span><span class="pricenote" id="pricenote" hidden></span></p>
+        <p class="temp" id="temp" hidden></p>
+      </div>
+      <div class="controls">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Choose a product"></div>
+        <div class="arrows">
+          <button class="arrow" type="button" id="prev" aria-label="Previous product">&#8592;</button>
+          <button class="arrow" type="button" id="next" aria-label="Next product">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" role="tabpanel">
+      <div class="halo" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="live" id="live" aria-live="polite"></p>
+</main>
+
+<script>
+  const BASE = '../website/assets/images/vaigai-slider/';
+  const VARIANTS = [
+    {
+      id:'milk', tab:'Milk', kicker:'Farm fresh',
+      name:'Farm Fresh Cow Milk',
+      tagline:'Milked before sunrise, chilled within the hour, at your door by 5:30.',
+      note:'Full cream, single origin, from the fields around Madurai.',
+      price:'₹32', unit:'500 ml',
+      tone:{bg:'#F6EDD8',surface:'#FFFBF0',ink:'#14352A',muted:'#4A5A4E',accent:'#C9743F',line:'rgba(20,53,42,.16)'},
+      product:'milk-product.svg',
+      ingredients:[
+        {f:'milk-splash.svg',x:66,y:70,s:44,d:14,r:-6,behind:true},
+        {f:'milk-drop.svg',x:22,y:27,s:8,d:26,r:12},
+        {f:'milk-drop.svg',x:79,y:21,s:6,d:34,r:-16},
+        {f:'milk-drop.svg',x:15,y:60,s:5,d:20,r:6}
+      ]
+    },
+    {
+      id:'badam', tab:'Badam', kicker:'Slow roasted',
+      name:'Traditional Badam Milk',
+      tagline:'Almonds roasted slowly, ground fine, steeped with saffron in cold milk.',
+      note:'A glass for the afternoon, poured over ice if you like.',
+      price:'₹55', unit:'250 ml',
+      tone:{bg:'#F6DEB0',surface:'#FFF3D6',ink:'#4A2A0C',muted:'#6E5228',accent:'#B9621C',line:'rgba(74,42,12,.18)'},
+      product:'badam-product.svg',
+      ingredients:[
+        {f:'badam-almond.svg',x:18,y:69,s:17,d:16,r:-24},
+        {f:'badam-almond.svg',x:79,y:74,s:15,d:22,r:18},
+        {f:'badam-saffron.svg',x:77,y:23,s:20,d:30,r:9},
+        {f:'badam-saffron.svg',x:22,y:20,s:13,d:36,r:-14}
+      ]
+    },
+    {
+      id:'rose', tab:'Rose', kicker:'Petal steeped',
+      name:'Rose Milk',
+      tagline:'Petal syrup stirred into cold milk, the colour of a Madurai evening.',
+      note:'A summer glass. Best very cold, with a few petals on top.',
+      price:'₹45', unit:'200 ml', temporary:true,
+      tone:{bg:'#F4DCD5',surface:'#FDF2EE',ink:'#5C2B2B',muted:'#7A4A44',accent:'#B15647',line:'rgba(92,43,43,.16)'},
+      product:'rose-product.svg',
+      ingredients:[
+        {f:'rose-petal.svg',x:17,y:63,s:20,d:15,r:-19},
+        {f:'rose-petal.svg',x:78,y:27,s:22,d:24,r:17},
+        {f:'rose-petal.svg',x:82,y:71,s:12,d:32,r:-7},
+        {f:'rose-petal.svg',x:24,y:19,s:12,d:28,r:26}
+      ]
+    },
+    {
+      id:'curd', tab:'Curd & ghee', kicker:'Set overnight',
+      name:'Village Curd & Ghee',
+      tagline:'Curd set overnight in clay. Ghee churned from the morning cream.',
+      note:'The clay pot keeps it cool and thick. Ghee is sold separately.',
+      price:'₹60', unit:'400 g', priceNote:'Ghee ₹320 · 500 ml',
+      tone:{bg:'#EFD3A8',surface:'#F9E9CD',ink:'#3E2210',muted:'#6B4A2C',accent:'#A85E2E',line:'rgba(62,34,16,.18)'},
+      product:'curd-product.svg',
+      ingredients:[
+        {f:'curd-ghee.svg',x:17,y:24,s:19,d:16,r:-8},
+        {f:'curd-spoon.svg',x:84,y:38,s:25,d:18,r:7},
+        {f:'curd-ghee.svg',x:13,y:70,s:11,d:32,r:14}
+      ]
+    }
+  ];
+
+  const root = document.documentElement;
+  const stage = document.getElementById('stage');
+  const tabs = document.getElementById('tabs');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let index = 0;
+  let animating = false;
+
+  const el = id => document.getElementById(id);
+
+  function setTone(v){
+    root.style.setProperty('--bg', v.tone.bg);
+    root.style.setProperty('--surface', v.tone.surface);
+    root.style.setProperty('--ink', v.tone.ink);
+    root.style.setProperty('--muted', v.tone.muted);
+    root.style.setProperty('--accent', v.tone.accent);
+    root.style.setProperty('--line', v.tone.line);
+  }
+
+  function setCopy(v){
+    el('kicker').textContent = v.kicker;
+    el('count').textContent = String(index + 1).padStart(2,'0') + ' / ' + String(VARIANTS.length).padStart(2,'0');
+    el('title').textContent = v.name;
+    el('lead').textContent = v.tagline;
+    el('note').textContent = v.note;
+    el('price').textContent = v.price;
+    el('unit').textContent = v.unit;
+    const pn = el('pricenote');
+    pn.hidden = !v.priceNote;
+    pn.textContent = v.priceNote || '';
+    const tmp = el('temp');
+    tmp.hidden = !v.temporary;
+    tmp.textContent = v.temporary ? 'Temporary artwork and price, not in the live list yet.' : '';
+    el('live').textContent = v.name + ', ' + v.price + ' per ' + v.unit;
+    document.title = v.name + ' | Vaigai Milk slider preview';
+  }
+
+  function buildScene(v){
+    const scene = document.createElement('div');
+    scene.className = 'scene';
+    const product = document.createElement('img');
+    product.className = 'product';
+    product.src = BASE + v.product;
+    product.alt = v.name;
+    product.decoding = 'async';
+    product.draggable = false;
+
+    function addIngredient(g, i){
+      const wrap = document.createElement('div');
+      wrap.className = 'ing';
+      wrap.style.left = g.x + '%';
+      wrap.style.top = g.y + '%';
+      wrap.style.width = g.s + '%';
+      wrap.style.setProperty('--rot', g.r + 'deg');
+      wrap.style.setProperty('--depth', g.d);
+
+      const par = document.createElement('div');
+      par.className = 'ing-p';
+      const img = document.createElement('img');
+      img.src = BASE + g.f;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      img.style.animationDelay = (0.35 + i * 0.09) + 's';
+      if (!reduced) img.className = 'float';
+      par.appendChild(img);
+      wrap.appendChild(par);
+      scene.appendChild(wrap);
+    }
+
+    v.ingredients.forEach((g, i) => { if (g.behind) addIngredient(g, i); });
+    scene.appendChild(product);
+    v.ingredients.forEach((g, i) => { if (!g.behind) addIngredient(g, i); });
+
+    return scene;
+  }
+
+  function show(next, dir){
+    if (next === index || animating) return;
+    const previous = stage.querySelector('.scene');
+    index = next;
+    const v = VARIANTS[index];
+    setTone(v);
+    setCopy(v);
+
+    const scene = buildScene(v);
+    stage.appendChild(scene);
+
+    if (reduced || !previous) {
+      if (previous) previous.remove();
+      if (!reduced) scene.animate([{opacity:0},{opacity:1}],{duration:260,fill:'both'});
+    } else {
+      animating = true;
+      scene.animate(
+        [{opacity:0, transform:'translateX(' + (dir * 44) + 'px)'},{opacity:1, transform:'none'}],
+        {duration:460, easing:'cubic-bezier(.22,.8,.2,1)', fill:'both'}
+      );
+      previous.animate([{opacity:1},{opacity:0}],{duration:220,fill:'both'}).finished
+        .then(() => { previous.remove(); animating = false; })
+        .catch(() => { previous.remove(); animating = false; });
+    }
+
+    [...tabs.children].forEach((b, i) => {
+      b.setAttribute('aria-selected', String(i === index));
+      b.tabIndex = i === index ? 0 : -1;
+    });
+  }
+
+  function step(delta){
+    show((index + delta + VARIANTS.length) % VARIANTS.length, delta);
+  }
+
+  VARIANTS.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', String(i === 0));
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.textContent = v.tab;
+    b.addEventListener('click', () => { if (i !== index) show(i, i > index ? 1 : -1); });
+    b.addEventListener('keydown', e => {
+      let n = i;
+      if (e.key === 'ArrowRight') n = (i + 1) % VARIANTS.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + VARIANTS.length) % VARIANTS.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = VARIANTS.length - 1;
+      else return;
+      e.preventDefault();
+      if (n !== index) show(n, n > index ? 1 : -1);
+      tabs.children[n].focus();
+    });
+    tabs.appendChild(b);
+  });
+
+  el('prev').addEventListener('click', () => step(-1));
+  el('next').addEventListener('click', () => step(1));
+
+  stage.addEventListener('pointermove', e => {
+    if (reduced || e.pointerType === 'touch') return;
+    const r = stage.getBoundingClientRect();
+    root.style.setProperty('--mx', (((e.clientX - r.left) / r.width) - .5) * 2);
+    root.style.setProperty('--my', (((e.clientY - r.top) / r.height) - .5) * 2);
+  });
+  stage.addEventListener('pointerleave', () => {
+    root.style.setProperty('--mx', 0);
+    root.style.setProperty('--my', 0);
+  });
+
+  setTone(VARIANTS[0]);
+  setCopy(VARIANTS[0]);
+  stage.appendChild(buildScene(VARIANTS[0]));
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="ttl">
+  <title id="ttl">Vaigai Farm Fresh Cow Milk in a glass bottle</title>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#fff8e7" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#f2e2c2" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f2e2c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6c4a1"/>
+      <stop offset=".18" stop-color="#f7eeda"/>
+      <stop offset=".42" stop-color="#fffdf6"/>
+      <stop offset=".72" stop-color="#f0e4ca"/>
+      <stop offset="1" stop-color="#cbb68f"/>
+    </linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset=".55" stop-color="#fbf3e1"/>
+      <stop offset="1" stop-color="#eeddba"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c96a43"/>
+      <stop offset="1" stop-color="#a3482a"/>
+    </linearGradient>
+    <clipPath id="bottleClip">
+      <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z"/>
+    </clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <circle cx="400" cy="466" r="318" fill="url(#halo)"/>
+  <ellipse cx="400" cy="906" rx="198" ry="30" fill="#6b4a2a" opacity=".16" filter="url(#soft)"/>
+
+  <g>
+    <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z" fill="url(#glass)"/>
+    <g clip-path="url(#bottleClip)">
+      <path d="M296 540c30-16 52 12 78-2 24-12 44 10 66-2 22-12 40 12 64 0v378H296Z" fill="url(#milk)"/>
+      <path d="M296 540c30-16 52 12 78-2 24-12 44 10 66-2 22-12 40 12 64 0" fill="none" stroke="#fffdf7" stroke-width="11" stroke-linecap="round" opacity=".9"/>
+      <path d="M336 512v376" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+      <path d="M472 496v376" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+      <path d="M356 462v392" stroke="#8f7a55" stroke-width="4" opacity=".16"/>
+      <path d="M300 796c64 18 136 18 200 0v72H300Z" fill="#dcc59c" opacity=".5"/>
+    </g>
+    <path d="M300 862V470c0-40 30-56 52-86 18-24 20-54 20-84v-28h56v28c0 30 2 60 20 84 22 30 52 46 52 86v392c0 22-16 36-38 36H338c-22 0-38-14-38-36Z" fill="none" stroke="#b9a37c" stroke-width="3"/>
+    <path d="M374 272h52" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+
+    <rect x="358" y="196" width="84" height="70" rx="16" fill="url(#cap)"/>
+    <path d="M358 236h84" stroke="#7d2f1c" stroke-width="6" opacity=".5"/>
+    <g fill="#7d2f1c" opacity=".26">
+      <rect x="372" y="204" width="4" height="56" rx="2"/>
+      <rect x="384" y="204" width="4" height="56" rx="2"/>
+      <rect x="396" y="204" width="4" height="56" rx="2"/>
+      <rect x="408" y="204" width="4" height="56" rx="2"/>
+      <rect x="420" y="204" width="4" height="56" rx="2"/>
+    </g>
+
+    <g>
+      <rect x="322" y="592" width="156" height="152" rx="6" fill="#fbf3e1" stroke="#cdb894" stroke-width="2"/>
+      <path d="M348 616h104" stroke="#b9a37c" stroke-width="1.5"/>
+      <text x="400" y="661" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" letter-spacing="5" fill="#14352a">VAIGAI</text>
+      <text x="400" y="691" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="13" letter-spacing="4" fill="#7a6a4c">FARM MILK</text>
+      <path d="M366 707h68" stroke="#c9743f" stroke-width="2"/>
+      <text x="400" y="729" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2" fill="#7a6a4c">MADURAI · 500 ML</text>
+    </g>
+    <path d="M430 300c18 26 44 40 44 78" fill="none" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+  </g>
+
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>
