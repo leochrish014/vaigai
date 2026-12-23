@@ -5,6 +5,9 @@
 ![Playwright](https://img.shields.io/badge/Playwright-Testing-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 A complete direct-to-consumer dairy platform for Madurai: a cinematic 3D website, an AI assistant (website and WhatsApp), online payment with GST invoices, customer accounts, an admin dashboard and the n8n automation behind it.
+> **Status:** Portfolio showcase / frozen WIP snapshot — prioritizing reliability, documentation, and handoff clarity.  
+> **Operations:** See [RUNBOOK.md](./RUNBOOK.md) for debugging, triage, and rollback steps.
+
 
 ```
 vaigai-milk/
